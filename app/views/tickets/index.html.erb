@@ -1,0 +1,33 @@
+<h1>Open Support Tickets</h1>
+<p>Total: <%= @tickets.length %> tickets</p>
+
+<table>
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>Subject</th>
+    <th>Requester</th>
+    <th>Assignee</th>
+    <th>Comments</th>
+    <th>Tags</th>
+    <th>Created</th>
+  </tr>
+  </thead>
+  <tbody>
+  <% @tickets.each do |ticket| %>
+    <tr>
+      <td>#<%= ticket.id %></td>
+      <td><%= ticket.subject %></td>
+      <td><%= ticket.user.name %></td>
+      <td><%= ticket.assignee&.name || 'Unassigned' %></td>
+      <td><%= ticket.comments_count || 0 %> comments</td>
+      <td>
+        <% ticket.tags.each do |tag| %>
+          <span class="tag"><%= tag.name %></span>
+        <% end %>
+      </td>
+      <td><%= ticket.created_at.strftime('%Y-%m-%d %H:%M') %></td>
+    </tr>
+  <% end %>
+  </tbody>
+</table>
